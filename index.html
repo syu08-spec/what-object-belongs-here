@@ -28,10 +28,10 @@
     position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
     display: flex; align-items: center; justify-content: center; gap: 3vw;
   }
-  .container { position: relative; flex: 0 0 auto; cursor: pointer; transition: transform .25s ease, filter .25s ease; }
+  .container { position: relative; flex: 0 0 auto; cursor: pointer; transition: transform .25s ease; }
   .container svg { display: block; height: 100%; width: auto; overflow: visible; }
   .container:hover { transform: translateY(-4px); }
-  .container.over { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(91,141,196,.55)); }
+  .container.over { transform: scale(1.08); }
   .container.pop { animation: pop .45s ease; }
   @keyframes pop { 40% { transform: scale(1.1); } }
   .badge {
@@ -73,10 +73,8 @@
   #insideItems img {
     position: absolute; transform: translate(-50%, -50%) rotate(var(--r));
     cursor: grab; touch-action: none; will-change: left, top; -webkit-backface-visibility: hidden; animation: dropIn .55s cubic-bezier(.3,1.4,.6,1) both;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,.18));
   }
-  #insideItems img.moving { cursor: grabbing; animation: none; filter: none; }
-  #insideItems img:hover { filter: drop-shadow(0 8px 12px rgba(0,0,0,.3)); }
+  #insideItems img.moving { cursor: grabbing; animation: none; }
   @keyframes dropIn { from { opacity: 0; transform: translate(-50%, -120%) rotate(0deg) scale(.6); } }
   #empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #aaa; font-size: 15px; letter-spacing: .1em; white-space: nowrap; }
   #close {
