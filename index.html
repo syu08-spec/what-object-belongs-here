@@ -84,6 +84,10 @@
   #close:hover { background: #222; color: #fff; }
   #insideHint { position: absolute; bottom: 2.4vh; left: 50%; transform: translateX(-50%);
     font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: #aaa; white-space: nowrap; }
+  /* desktop: each container drawing 7% smaller around its own centre; positions stay the same */
+  @media (min-width: 761px) {
+    .container svg { transform: scale(.93); transform-origin: 50% 50%; }
+  }
   /* phones: put each part of the hints on its own line */
   @media (max-width: 760px) {
     #hint2, #insideHint { white-space: normal; text-align: center; line-height: 1.7; width: 92vw; }
