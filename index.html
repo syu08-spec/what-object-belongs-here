@@ -84,6 +84,12 @@
   #close:hover { background: #222; color: #fff; }
   #insideHint { position: absolute; bottom: 2.4vh; left: 50%; transform: translateX(-50%);
     font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: #aaa; white-space: nowrap; }
+  /* phones: put each part of the hints on its own line */
+  @media (max-width: 760px) {
+    #hint2, #insideHint { white-space: normal; text-align: center; line-height: 1.7; width: 92vw; }
+    #hint2 span, #insideHint span { display: block; }
+    #hint2 .sep, #insideHint .sep { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -91,7 +97,7 @@
 <section id="page2" class="page">
   <img id="title" src="images/title.png" alt="What Object Belongs to Here">
   <div id="containers"></div>
-  <div class="hint" id="hint2">drag an object into any container · click a container to look inside</div>
+  <div class="hint" id="hint2"><span>drag an object into any container</span><span class="sep"> · </span><span>click a container to look inside</span></div>
   <button id="reset">reset</button>
 </section>
 
@@ -101,7 +107,7 @@
     <div id="insideItems"></div>
   </div>
   <button id="close" aria-label="close">×</button>
-  <div id="insideHint">drag to move things around · click an object to take it out · esc to close</div>
+  <div id="insideHint"><span>drag to move things around</span><span class="sep"> · </span><span>click an object to take it out</span><span class="sep"> · </span><span>esc to close</span></div>
 </div>
 
 <script>
